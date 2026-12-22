@@ -2,10 +2,10 @@ pipeline {
     agent any
 
     environment {
-        AWS_DEFAULT_REGION = 'ap-south-1'
-        S3_BUCKET = 'test-project-s3-ajay'
-        CLOUDFRONT_DISTRIBUTION_ID = 'E3LITCJXB8T4TI'
-    }
+    AWS_DEFAULT_REGION = 'ap-south-1'
+    S3_BUCKET = 'test-project-s3-ajay'
+    CLOUDFRONT_DISTRIBUTION_ID = 'E3LITCJXB8T4TI'
+}
 
     stages {
         stage ('clone frontend repo') {
