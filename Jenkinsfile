@@ -2,15 +2,15 @@ pipeline {
     agent any
 
     environment {
-        AWS_DEFAULT_REGION = 'ca-central-1'
-        S3_BUCKET = 'siva-first-2026-bucket '
-        CLOUDFRONT_DISTRIBUTION_ID = 'EDPAAHI47E407'
+        AWS_DEFAULT_REGION = 'ap-south-1'
+        S3_BUCKET = 'test-project-s3-ajay'
+        CLOUDFRONT_DISTRIBUTION_ID = 'E3LITCJXB8T4TI'
     }
 
     stages {
         stage ('clone frontend repo') {
             steps {
-              git url:'https://github.com/Siva290395/abc-frontend.git',branch:'main',credentialsId:'github-credentials'
+              git url:'https://github.com/sunandgmohankiaq/abc-frontend.git',branch:'main',credentialsId:'github-credentials'
             }
         }
         stage ('install & build') {
@@ -23,7 +23,7 @@ pipeline {
         }
         stage ('deploy to s3') {
             steps {
-                withAWS(credentials: 'aws-credssiva',region: 'ca-central-1') {
+                withAWS(credentials: 'aws-cred-ajay',region:'ap-south-1') {
                     sh '''
                     echo "uploading to s3"
                     aws s3 sync build/ s3://$S3_BUCKET --delete
